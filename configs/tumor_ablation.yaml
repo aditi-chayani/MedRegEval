@@ -1,0 +1,37 @@
+
+schema_version: "1.0"
+
+project:
+  name: "Tumour Ablation Registration"
+  modality: "CT"
+
+geometry:
+  reference: "fixed"
+  mismatch_policy: "error"
+
+labels:
+  kidney: 1
+  tumor: 2
+
+metrics:
+  enabled:
+    - dice
+    - iou
+    - hd95
+    - assd
+
+  distance_units: "mm"
+
+  hd95_definition: "max_directional_percentiles"
+  assd_definition: "pooled_boundary_voxel_mean"
+
+  empty_mask_policy: "nan"
+
+visualization_2d:
+  enabled: false
+
+visualization_3d:
+  enabled: false
+
+output:
+  overwrite: false
