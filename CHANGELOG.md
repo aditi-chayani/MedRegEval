@@ -13,6 +13,27 @@ All notable changes to MedRegEval will be documented in this file.
 - Single-case and batch evaluation.
 - Standardized 2D and 3D visualization.
 
+## [0.3.0]
+
+### Added
+
+- Standardized anatomical 2D slice extraction.
+- Canonical LPS orientation handling.
+- Configurable slice sampling strategies.
+- Reference-based ROI slice selection.
+- CT windowing and percentile normalization.
+- Segmentation contour rendering.
+- Checkerboard and image fusion.
+- Display intensity difference maps.
+- Physical aspect ratio correction.
+- Paginated slice montages.
+- Reusable visualization plans.
+- PNG and PDF exports.
+- CSV and JSON visualization metadata.
+- Synthetic visualization test data generator.
+- Automated visualization tests.
+- visualize-2d command-line interface.
+
 ## [0.2.0] - Quantitative Evaluation Engine
 
 ### Added

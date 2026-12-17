@@ -175,6 +175,43 @@ The generated reports include per-case metrics,
 method-level summaries, matched-case summaries,
 evaluation errors and run metadata.
 
+## Standardized 2D Visualization
+
+MedRegEval supports reproducible visualization of medical
+images and segmentation masks using a shared reference-based
+visualization plan.
+
+### Available features
+
+- Axial, coronal and sagittal views
+- Configurable slice sampling
+- Reference-based ROI sampling
+- CT and MRI display normalization
+- Fixed and registered segmentation contours
+- Checkerboard visualization
+- Image fusion and intensity differences
+- Physical aspect ratio correction
+- PNG and PDF exports
+- Reusable visualization plans
+
+### Quick start
+
+Generate synthetic visualization data:
+
+```bash
+python examples/generate_visualization_data.py
+```
+
+Generate five axial slices:
+
+```bash
+medregeval visualize-2d --fixed-image data/visualization_synthetic/fixed_image.nii.gz --config configs/visualization_2d.yaml --plane axial --num-slices 5 --output outputs/demo_2d
+```
+
+See `docs/visualization_2d.md` for details.
+
+All bundled examples use synthetic data.
+
 ## Data Privacy
 
 This repository is intended to contain source code, documentation, and approved synthetic examples only.

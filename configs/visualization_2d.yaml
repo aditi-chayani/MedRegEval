@@ -1,0 +1,39 @@
+schema_version: "1.0"
+
+planes:
+  - axial
+  - coronal
+  - sagittal
+
+sampling:
+  strategy: roi_uniform
+  num_slices: 10
+  margin_voxels: 3
+  roi_labels: [2]
+
+  explicit_indices:
+    axial: []
+    coronal: []
+    sagittal: []
+
+intensity:
+  mode: ct
+  level: 40
+  width: 400
+
+  lower: 1
+  upper: 99
+
+rendering:
+  dpi: 300
+
+  formats:
+    - png
+
+  montage_columns: 5
+  slices_per_page: 20
+
+  checkerboard_tiles: 8
+  fusion_alpha: 0.5
+
+  contour_labels: null

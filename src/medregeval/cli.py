@@ -9,6 +9,7 @@ import yaml
 from medregeval import __version__
 from medregeval.evaluation import evaluate_batch, evaluate_case
 from medregeval.reporting.export import export_results
+from medregeval.visualization.two_d import visualize_case
 
 app = typer.Typer(
     name="medregeval",
@@ -61,7 +62,19 @@ def info() -> None:
     typer.echo("  - Single-case and batch evaluation")
     typer.echo("  - CSV and JSON reporting")
     typer.echo("Planned: Standardized 2D and 3D visualization")
-
+    typer.echo("Available features:")
+    typer.echo("  - Dice and IoU")
+    typer.echo("  - HD95 and ASSD")
+    typer.echo("  - Single-case and batch evaluation")
+    typer.echo("  - Standardized 2D slice visualization")
+    typer.echo("  - Reference-based slice sampling")
+    typer.echo("  - Segmentation contour comparison")
+    typer.echo("  - Checkerboard and image fusion")
+    typer.echo("  - Reusable visualization plans")
+    typer.echo("  - PNG and PDF figure exports")
+    typer.echo("Planned features:")
+    typer.echo("  - Standardized 3D visualization")
+    typer.echo("  - Multi-method reporting")
 
 @app.command()
 def evaluate(
@@ -206,6 +219,69 @@ def batch(
     except Exception as exc:
         typer.echo(f"Batch evaluation failed: {exc}", err=True)
         raise typer.Exit(code=1) from exc
+
+
+@app.command("visualize-2d")
+def visualize_2d(
+    fixed_image: Path = typer.Option(...),
+    output: Path = typer.Option(...),
+    config: Path = typer.Option(...),
+    registered_image: Path | None = typer.Option(None),
+    fixed_mask: Path | None = typer.Option(None),
+    registered_mask: Path | None = typer.Option(None),
+    case_id: str = typer.Option("case_001"),
+    method: str = typer.Option("unknown"),
+    plan: Path | None = typer.Option(None),
+    plane: str | None = typer.Option(None),
+    num_slices: int | None = typer.Option(None),
+    strategy: str | None = typer.Option(None),
+) -> None:
+    """Generate standardized 2D medical image views."""
+
+    try:
+        with config.open(encoding="utf-8") as file:
+            settings = yaml.safe_load(file)
+
+        if not isinstance(settings, dict):
+            raise ValueError("Invalid visualization config.")
+
+        if plan is not None and any(
+            value is not None for value in (plane, num_slices, strategy)
+        ):
+            raise ValueError(
+                "Sampling overrides cannot be combined "
+                "with an existing visualization plan."
+            )
+
+        if plane is not None:
+            settings["planes"] = [plane.lower()]
+
+        sampling = settings.setdefault("sampling", {})
+
+        if num_slices is not None:
+            sampling["num_slices"] = num_slices
+
+        if strategy is not None:
+            sampling["strategy"] = strategy
+
+        result = visualize_case(
+            fixed_image_path=fixed_image,
+            registered_image_path=registered_image,
+            fixed_mask_path=fixed_mask,
+            registered_mask_path=registered_mask,
+            output_directory=output,
+            config=settings,
+            case_id=case_id,
+            method=method,
+            plan_path=plan,
+        )
+
+        typer.echo("Visualization completed successfully.")
+        typer.echo(f"Results saved to: {result}")
+
+    except Exception as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(code=1) from error
 
 
 if __name__ == "__main__":
