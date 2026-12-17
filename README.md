@@ -212,6 +212,46 @@ See `docs/visualization_2d.md` for details.
 
 All bundled examples use synthetic data.
 
+## Standardized 3D Visualization
+
+MedRegEval supports physical-coordinate surface
+reconstruction and reproducible 3D anatomical visualization.
+
+### Installation
+
+```bash
+python -m pip install -e ".[viz3d]"
+```
+
+### Features
+
+- Multi-label 3D surface reconstruction
+- Anatomical and custom camera views
+- Orthographic projection
+- Fixed and registered surface overlays
+- Configurable colours and transparency
+- Surface-distance heatmaps
+- Reusable reference-based camera plans
+- PNG image exports
+- VTP and STL mesh exports
+- Interactive and off-screen rendering
+
+### Quick Start
+
+Generate synthetic data:
+
+```bash
+python examples/generate_visualization_data.py
+```
+
+Generate a 3D reference visualization:
+
+```bash
+medregeval visualize-3d --fixed-mask data/visualization_synthetic/fixed_mask.nii.gz --config configs/visualization_3d.yaml --view isometric --output outputs/demo_3d
+```
+
+See `docs/visualization_3d.md` for details.
+
 ## Data Privacy
 
 This repository is intended to contain source code, documentation, and approved synthetic examples only.

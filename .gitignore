@@ -98,3 +98,18 @@ manifests/private*
 # Sample data: documentation only
 sample_data/*
 !sample_data/README.md
+
+# Generated medical surface meshes
+*.vtp
+*.vtk
+*.stl
+*.ply
+*.obj
+*.vtu
+*.mha
+*.mhd
+*.raw
+
+# Generated visualization outputs
+outputs/
+data/

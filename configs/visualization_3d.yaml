@@ -1,0 +1,49 @@
+schema_version: "1.0"
+
+labels:
+  kidney: [1, 2]
+  tumor: 2
+
+camera:
+  views:
+    - anterior
+    - posterior
+    - left
+    - right
+    - superior
+    - inferior
+    - isometric
+
+  window_size: [1920, 1080]
+
+  margin: 1.25
+
+  custom_views: {}
+
+mesh:
+  smoothing_iterations: 0
+
+  reduction: 0.0
+
+  export_formats:
+    - vtp
+
+styles:
+  kidney:
+    fixed_color: "#159D91"
+    registered_color: "#60A5FA"
+
+    fixed_opacity: 0.25
+    registered_opacity: 0.35
+
+  tumor:
+    fixed_color: "#C026D3"
+    registered_color: "#F59E0B"
+
+    fixed_opacity: 0.75
+    registered_opacity: 0.85
+
+distance_map:
+  enabled: true
+
+  maximum_mm: 10.0
