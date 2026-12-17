@@ -1,0 +1,88 @@
+
+schema_version: "1.0"
+
+project:
+  name: "MedRegEval"
+  modality: null
+
+geometry:
+  reference: "fixed"
+  orientation: "LPS"
+  mismatch_policy: "error"
+  image_interpolation: "linear"
+  mask_interpolation: "nearest_neighbor"
+
+labels: {}
+
+metrics:
+  enabled:
+    - dice
+    - iou
+    - hd95
+    - assd
+
+  distance_units: "mm"
+  empty_mask_policy: "nan"
+
+visualization_2d:
+  enabled: true
+
+  planes:
+    - axial
+    - coronal
+    - sagittal
+
+  slice_selection:
+    mode: "uniform"
+    num_slices: 10
+    reference: "fixed"
+
+  intensity:
+    mode: "reference_percentile"
+    lower_percentile: 1
+    upper_percentile: 99
+
+  display:
+    show_slice_number: true
+    show_voxel_index: true
+    show_physical_position: true
+    show_orientation_markers: true
+
+  montage:
+    columns: 5
+    dpi: 300
+
+visualization_3d:
+  enabled: false
+
+  views:
+    - anterior
+    - posterior
+    - left
+    - right
+    - superior
+    - inferior
+    - isometric
+
+  projection: "orthographic"
+  resolution: [1920, 1080]
+  background: "white"
+  save_camera_parameters: true
+
+output:
+  directory: "outputs"
+  overwrite: false
+
+  metrics_formats:
+    - csv
+    - json
+
+  figure_formats:
+    - png
+    - pdf
+
+  save_metadata: true
+  save_config: true
+
+logging:
+  level: "INFO"

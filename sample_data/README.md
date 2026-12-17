@@ -1,0 +1,1 @@
+	This directory is reserved for documentation of approved synthetic examples. No patient data should be committed.

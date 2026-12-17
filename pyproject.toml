@@ -1,0 +1,91 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medregeval"
+version = "0.1.0"
+description = "Standardized medical image registration evaluation and visualization."
+readme = "README.md"
+requires-python = ">=3.11"
+
+authors = [
+    {name = "Aditi Chayani"}
+]
+
+keywords = [
+    "medical-imaging",
+    "image-registration",
+    "segmentation",
+    "evaluation",
+    "visualization",
+    "biomedical-engineering"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "SimpleITK>=2.3",
+    "nibabel>=5.2",
+    "pandas>=2.1",
+    "scikit-image>=0.22",
+    "matplotlib>=3.8",
+    "PyYAML>=6.0",
+    "typer>=0.12"
+]
+
+[project.optional-dependencies]
+viz3d = [
+    "pyvista>=0.43",
+    "vtk>=9.2"
+]
+
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "build>=1.2"
+]
+
+notebook = [
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29"
+]
+
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5"
+]
+
+[project.scripts]
+medregeval = "medregeval.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+source = ["medregeval"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
