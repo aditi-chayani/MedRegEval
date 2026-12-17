@@ -28,13 +28,13 @@ MedRegEval is currently in early development.
 
 | Feature | Status |
 |---|---|
-| Python package architecture | Initial implementation |
-| Command-line interface | Initial implementation |
-| Automated testing | Initial implementation |
-| Dice and IoU | Planned |
-| HD95 and ASSD | Planned |
-| Single-case evaluation | Planned |
-| Batch evaluation | Planned |
+| Python package architecture | Implemented |
+| Command-line interface | Implemented |
+| Automated testing | Implemented |
+| Dice and IoU | Implemented |
+| HD95 and ASSD | Implemented |
+| Single-case evaluation | Implemented |
+| Batch evaluation | Implemented |
 | Standardized 2D visualization | Planned |
 | Configurable slice extraction | Planned |
 | Standardized 3D visualization | Planned |
@@ -160,6 +160,20 @@ Run code quality checks:
 ruff check .
 ruff format --check .
 ```
+
+## Synthetic Evaluation Demo
+
+Generate synthetic medical segmentation masks:
+
+    python examples/generate_synthetic_data.py
+
+Run batch evaluation:
+
+    medregeval batch --manifest data/synthetic/manifest.csv --config configs/tumor_ablation.yaml --output outputs/demo
+
+The generated reports include per-case metrics,
+method-level summaries, matched-case summaries,
+evaluation errors and run metadata.
 
 ## Data Privacy
 

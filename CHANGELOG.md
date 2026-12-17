@@ -13,6 +13,24 @@ All notable changes to MedRegEval will be documented in this file.
 - Single-case and batch evaluation.
 - Standardized 2D and 3D visualization.
 
+## [0.2.0] - Quantitative Evaluation Engine
+
+### Added
+
+- Scalar 3D medical image input and output.
+- Physical image geometry validation.
+- Explicit reference-grid resampling.
+- Multi-label segmentation extraction.
+- Dice and IoU metrics.
+- HD95 and ASSD in physical millimetres.
+- Empty-mask handling.
+- Single-case evaluation.
+- Batch and multi-method evaluation.
+- CSV and JSON reporting.
+- Matched-case statistical summaries.
+- Synthetic demonstration data generator.
+- Automated metric validation tests.
+
 ## [0.1.0] - Initial Development
 
 ### Added
