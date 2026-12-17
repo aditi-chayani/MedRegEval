@@ -1,0 +1,94 @@
+name: Package Release
+
+on:
+  pull_request:
+    branches: [main]
+
+  push:
+    tags:
+      - "v*"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,reporting,release]"
+
+      - name: Check formatting
+        run: python -m ruff format --check .
+
+      - name: Check linting
+        run: python -m ruff check .
+
+      - name: Run automated tests
+        run: python -m pytest -v
+
+      - name: Build package
+        run: python -m build
+
+      - name: Validate distribution
+        run: python -m twine check dist/*
+
+      - name: Verify release tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          python -c "import os,tomllib; v=tomllib.load(open('pyproject.toml','rb'))['project']['version']; assert os.environ['GITHUB_REF_NAME']=='v'+v"
+
+      - name: Upload distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: medregeval-distribution
+          path: dist/
+
+  smoke-test:
+    needs: build-package
+
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: medregeval-distribution
+          path: dist/
+
+      - name: Install wheel
+        run: |
+          python -c "import glob,subprocess,sys; w=glob.glob('dist/*.whl')[0]; subprocess.check_call([sys.executable,'-m','pip','install',w])"
+
+      - name: Verify installation
+        run: |
+          python -m pip check
+          medregeval version
+          medregeval doctor
+          medregeval --help

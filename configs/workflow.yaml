@@ -1,0 +1,45 @@
+schema_version: "1.0"
+
+title: "Tumour Ablation Registration Evaluation"
+
+evaluation:
+  labels:
+    kidney: 1
+    tumor: 2
+
+  geometry:
+    mismatch_policy: error
+
+  continue_on_error: false
+
+comparison:
+  enabled: true
+
+  methods:
+    - affine
+    - bspline
+    - voxelmorph
+    - transmorph
+
+  baseline: affine
+
+  ranking_statistic: mean
+
+  statistics:
+    alpha: 0.05
+    minimum_cases: 10
+    bootstrap_resamples: 2000
+    seed: 42
+
+  plots:
+    enabled: true
+    dpi: 300
+    formats:
+      - png
+      - pdf
+      - svg
+
+visualization:
+  enabled: false
+  manifest: null
+  montages: []

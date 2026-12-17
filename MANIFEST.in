@@ -1,0 +1,23 @@
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include SECURITY.md
+
+recursive-include configs *.yaml *.json
+recursive-include examples *.py *.md *.csv
+recursive-include docs *.md
+
+prune data
+prune sample_data
+prune outputs
+prune site
+prune .venv
+
+global-exclude *.nii
+global-exclude *.nii.gz
+global-exclude *.dcm
+global-exclude *.mha
+global-exclude *.mhd
+global-exclude *.nrrd
+global-exclude *.raw
+global-exclude *.pyc

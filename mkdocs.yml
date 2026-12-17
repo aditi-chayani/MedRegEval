@@ -1,0 +1,78 @@
+site_name: MedRegEval
+
+site_description: >
+  Standardized medical image registration evaluation,
+  visualization, comparison and research reporting.
+
+theme:
+  name: material
+
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - src
+
+          options:
+            show_source: true
+            show_root_heading: true
+            show_signature_annotations: true
+            docstring_style: google
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+
+  - Getting Started:
+      - Installation: installation.md
+      - Quick Start: quickstart.md
+      - Configuration: configuration.md
+
+  - Research Evaluation:
+      - Evaluation Metrics: metrics.md
+      - Comparison and Reporting: comparison_reporting.md
+      - Reproducibility: reproducibility.md
+
+  - Technical Reference:
+      - Architecture: architecture.md
+      - CLI Reference: cli_reference.md
+      - Python API: api_reference.md
+
+  - Support:
+      - Troubleshooting: troubleshooting.md
+      - Contributing: contributing.md
