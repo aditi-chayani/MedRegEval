@@ -76,6 +76,7 @@ def info() -> None:
     typer.echo("  - Standardized 3D visualization")
     typer.echo("  - Multi-method reporting")
 
+
 @app.command()
 def evaluate(
     fixed_mask: Path = typer.Option(
