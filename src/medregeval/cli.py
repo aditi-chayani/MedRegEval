@@ -1,6 +1,7 @@
 """Command-line interface for MedRegEval."""
 
 from pathlib import Path
+from typing import Annotated
 
 import pandas as pd
 import typer
@@ -82,6 +83,16 @@ def info() -> None:
     typer.echo("  - Surface-distance visualization")
     typer.echo("  - Reusable 3D camera plans")
     typer.echo("  - VTP and STL mesh exports")
+    typer.echo("  - Multi-method matched-case comparison")
+    typer.echo("  - Descriptive statistical analysis")
+    typer.echo("  - Bootstrap confidence intervals")
+    typer.echo("  - Friedman and Wilcoxon tests")
+    typer.echo("  - Holm multiple-testing correction")
+    typer.echo("  - Metric-specific method rankings")
+    typer.echo("  - Baseline improvement analysis")
+    typer.echo("  - Publication-quality statistical figures")
+    typer.echo("  - Standardized 2D and 3D comparison montages")
+    typer.echo("  - Automated HTML and Markdown reports")
 
 
 @app.command()
@@ -348,6 +359,138 @@ def visualize_3d(
 
     except Exception as error:
         typer.echo(f"Error: {error}", err=True)
+
+        raise typer.Exit(code=1) from error
+
+
+@app.command("compare")
+def compare(
+    metrics: Annotated[
+        Path,
+        typer.Option(help="Per-case metrics CSV."),
+    ],
+    config: Annotated[
+        Path,
+        typer.Option(help="Comparison YAML configuration."),
+    ],
+    output: Annotated[
+        Path,
+        typer.Option(help="Report output directory."),
+    ],
+) -> None:
+    """Compare registration methods and generate reports."""
+
+    try:
+        from medregeval.comparison.pipeline import (
+            compare_methods,
+        )
+    except ImportError as error:
+        typer.echo(
+            'Install reporting dependencies: python -m pip install -e ".[reporting]"',
+            err=True,
+        )
+
+        raise typer.Exit(code=1) from error
+
+    try:
+        with config.open(encoding="utf-8") as file:
+            settings = yaml.safe_load(file)
+
+        if not isinstance(settings, dict):
+            raise ValueError("Invalid comparison configuration.")
+
+        result = compare_methods(
+            metrics_path=metrics,
+            output_directory=output,
+            config=settings,
+        )
+
+        typer.echo("Method comparison completed successfully.")
+
+        typer.echo(f"Results saved to: {result}")
+
+        typer.echo(f"Research report: {result / 'research_report.html'}")
+
+    except Exception as error:
+        typer.echo(
+            f"Error: {error}",
+            err=True,
+        )
+
+        raise typer.Exit(code=1) from error
+
+
+@app.command("compare-views")
+def compare_views(
+    manifest: Annotated[
+        Path,
+        typer.Option(),
+    ],
+    case_id: Annotated[
+        str,
+        typer.Option(),
+    ],
+    visual_type: Annotated[
+        str,
+        typer.Option(),
+    ],
+    methods: Annotated[
+        str,
+        typer.Option(help="Comma-separated method names."),
+    ],
+    views: Annotated[
+        str,
+        typer.Option(help="Comma-separated view IDs."),
+    ],
+    output: Annotated[
+        Path,
+        typer.Option(),
+    ],
+) -> None:
+    """Assemble standardized multi-method figures."""
+
+    try:
+        from medregeval.visualization.comparison.montages import (
+            create_comparison_montage,
+            load_visual_manifest,
+        )
+
+        if visual_type not in {"2d", "3d"}:
+            raise ValueError("Visual type must be 2d or 3d.")
+
+        method_list = [value.strip() for value in methods.split(",") if value.strip()]
+
+        view_list = [value.strip() for value in views.split(",") if value.strip()]
+
+        if len(method_list) != len(set(method_list)):
+            raise ValueError("Duplicate methods.")
+
+        if len(view_list) != len(set(view_list)):
+            raise ValueError("Duplicate views.")
+
+        for extension in [".png", ".pdf", ".svg"]:
+            if output.with_suffix(extension).exists():
+                raise FileExistsError("Montage output already exists.")
+
+        data = load_visual_manifest(manifest)
+
+        paths = create_comparison_montage(
+            manifest=data,
+            case_id=case_id,
+            visual_type=visual_type,
+            methods=method_list,
+            view_ids=view_list,
+            output=output,
+        )
+
+        for path in paths:
+            typer.echo(f"Saved: {path}")
+
+    except Exception as error:
+        typer.echo(
+            f"Error: {error}",
+            err=True,
+        )
 
         raise typer.Exit(code=1) from error
 

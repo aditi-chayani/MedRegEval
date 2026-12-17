@@ -3,6 +3,31 @@
 
 All notable changes to MedRegEval will be documented in this file.
 
+## [0.5.0]
+
+### Added
+
+- Multi-method comparison engine.
+- Matched and available-case statistical summaries.
+- Missing and undefined metric coverage reports.
+- Bootstrap confidence intervals.
+- Friedman omnibus statistical tests.
+- Paired Wilcoxon signed-rank tests.
+- Holm multiple-testing correction.
+- Rank-biserial effect size.
+- Baseline improvement analysis.
+- Metric-specific method rankings.
+- Box plots, violin plots and paired case plots.
+- Case-level performance heatmaps.
+- Pairwise significance matrices.
+- Standardized 2D and 3D comparison montages.
+- HTML and Markdown research reports.
+- Publication-format figure exports.
+- Synthetic comparison dataset generator.
+- Comparison and reporting tests.
+- Dedicated reporting CI workflow.
+- compare and compare-views CLI commands.
+
 ## [0.4.0]
 
 ### Added
