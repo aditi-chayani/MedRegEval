@@ -252,6 +252,48 @@ medregeval visualize-3d --fixed-mask data/visualization_synthetic/fixed_mask.nii
 
 See `docs/visualization_3d.md` for details.
 
+## Multi-Method Comparison and Reporting
+
+MedRegEval supports standardized quantitative and
+qualitative comparison of medical image evaluation
+methods.
+
+### Installation
+
+```bash
+python -m pip install -e ".[reporting]"
+```
+
+### Features
+
+- Matched-case evaluation
+- Descriptive statistics
+- Bootstrap confidence intervals
+- Friedman and Wilcoxon statistical tests
+- Holm multiple-testing correction
+- Baseline improvement analysis
+- Metric-specific rankings
+- Box plots and violin plots
+- Paired comparisons and heatmaps
+- Standardized 2D and 3D montages
+- Automated HTML and Markdown reports
+- PNG, PDF, SVG and CSV exports
+
+### Quick Start
+
+```bash
+python examples/generate_comparison_data.py
+```
+
+```bash
+medregeval compare --metrics data/comparison_synthetic/metrics_per_case.csv --config configs/comparison.yaml --output outputs/comparison_demo
+```
+
+Open the generated research_report.html file in a
+web browser.
+
+See docs/comparison_reporting.md for details.
+
 ## Data Privacy
 
 This repository is intended to contain source code, documentation, and approved synthetic examples only.

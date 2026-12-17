@@ -1,0 +1,70 @@
+name: Research Reporting
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-reporting:
+    name: Test comparison and reporting
+
+    runs-on: ubuntu-latest
+
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,reporting]"
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Run linting
+        run: python -m ruff check .
+
+      - name: Check formatting
+        run: python -m ruff format --check .
+
+      - name: Run automated tests
+        run: |
+          python -m pytest -v \
+            --cov=medregeval \
+            --cov-report=term-missing
+
+      - name: Generate synthetic metrics
+        run: |
+          python examples/generate_comparison_data.py
+
+      - name: Generate research report
+        run: |
+          medregeval compare \
+            --metrics data/comparison_synthetic/metrics_per_case.csv \
+            --config configs/comparison.yaml \
+            --output outputs/ci_report
+
+      - name: Upload synthetic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-research-report
+          path: outputs/ci_report/
+          retention-days: 7
