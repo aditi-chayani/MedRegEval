@@ -75,6 +75,13 @@ def info() -> None:
     typer.echo("Planned features:")
     typer.echo("  - Standardized 3D visualization")
     typer.echo("  - Multi-method reporting")
+    typer.echo("  - Physical-coordinate 3D surface meshes")
+    typer.echo("  - Standardized anatomical camera views")
+    typer.echo("  - Orthographic 3D rendering")
+    typer.echo("  - Multi-label surface overlays")
+    typer.echo("  - Surface-distance visualization")
+    typer.echo("  - Reusable 3D camera plans")
+    typer.echo("  - VTP and STL mesh exports")
 
 
 @app.command()
@@ -282,6 +289,66 @@ def visualize_2d(
 
     except Exception as error:
         typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(code=1) from error
+
+
+@app.command("visualize-3d")
+def visualize_3d(
+    fixed_mask: Path = typer.Option(...),
+    output: Path = typer.Option(...),
+    config: Path = typer.Option(...),
+    registered_mask: Path | None = typer.Option(None),
+    case_id: str = typer.Option("case_001"),
+    method: str = typer.Option("unknown"),
+    plan: Path | None = typer.Option(None),
+    view: str | None = typer.Option(None),
+    interactive: bool = typer.Option(False),
+) -> None:
+    """Generate standardized 3D anatomical views."""
+
+    try:
+        from medregeval.visualization.three_d import (
+            visualize_case_3d,
+        )
+    except ImportError as error:
+        typer.echo(
+            'Install 3D dependencies: python -m pip install -e ".[viz3d]"',
+            err=True,
+        )
+
+        raise typer.Exit(code=1) from error
+
+    try:
+        with config.open(encoding="utf-8") as file:
+            settings = yaml.safe_load(file)
+
+        if not isinstance(settings, dict):
+            raise ValueError("Invalid 3D configuration.")
+
+        if view is not None:
+            if plan is not None:
+                raise ValueError("Cannot override a saved camera plan.")
+
+            settings.setdefault("camera", {})["views"] = [view.lower()]
+
+        result = visualize_case_3d(
+            fixed_mask_path=fixed_mask,
+            registered_mask_path=registered_mask,
+            output_directory=output,
+            config=settings,
+            case_id=case_id,
+            method=method,
+            plan_path=plan,
+            interactive=interactive,
+        )
+
+        typer.echo("3D visualization completed successfully.")
+
+        typer.echo(f"Results saved to: {result}")
+
+    except Exception as error:
+        typer.echo(f"Error: {error}", err=True)
+
         raise typer.Exit(code=1) from error
 
 

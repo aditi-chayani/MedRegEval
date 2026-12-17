@@ -3,15 +3,26 @@
 
 All notable changes to MedRegEval will be documented in this file.
 
-## [Unreleased]
+## [0.4.0]
 
-### Planned
+### Added
 
-- Medical image input validation.
-- Dice and IoU evaluation.
-- HD95 and ASSD evaluation.
-- Single-case and batch evaluation.
-- Standardized 2D and 3D visualization.
+- Physical-coordinate 3D surface reconstruction.
+- Multi-label anatomical mesh extraction.
+- Standardized anatomical camera views.
+- Custom camera directions.
+- Orthographic projection.
+- Reusable reference-based camera plans.
+- Transparent fixed and registered surface overlays.
+- Optional display mesh smoothing and reduction.
+- Unsigned point-to-surface distance visualization.
+- Configurable shared distance colour scales.
+- PNG, VTP and STL exports.
+- Interactive and off-screen rendering.
+- Mesh and surface-distance metadata.
+- Automated 3D visualization tests.
+- Dedicated 3D GitHub Actions workflow.
+- visualize-3d command-line interface.
 
 ## [0.3.0]
 
