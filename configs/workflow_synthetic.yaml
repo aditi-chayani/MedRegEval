@@ -1,0 +1,41 @@
+schema_version: "1.0"
+
+title: "MedRegEval Synthetic Integration Test"
+
+evaluation:
+  labels:
+    kidney: 1
+    tumor: 2
+
+  geometry:
+    mismatch_policy: error
+
+  continue_on_error: false
+
+comparison:
+  enabled: true
+
+  methods:
+    - identity
+    - small_shift
+    - medium_shift
+    - large_shift
+
+  baseline: identity
+
+  ranking_statistic: mean
+
+  statistics:
+    alpha: 0.05
+    minimum_cases: 10
+    bootstrap_resamples: 100
+    seed: 42
+
+  plots:
+    enabled: true
+    dpi: 150
+    formats:
+      - png
+
+visualization:
+  enabled: false

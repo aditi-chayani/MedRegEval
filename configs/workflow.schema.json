@@ -1,0 +1,265 @@
+﻿{
+  "$defs": {
+    "ComparisonConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "methods": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Methods",
+          "type": "array"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        },
+        "ranking_statistic": {
+          "default": "mean",
+          "enum": [
+            "mean",
+            "median"
+          ],
+          "title": "Ranking Statistic",
+          "type": "string"
+        },
+        "statistics": {
+          "$ref": "#/$defs/StatisticsConfig"
+        },
+        "plots": {
+          "$ref": "#/$defs/PlotConfig"
+        }
+      },
+      "required": [
+        "methods",
+        "baseline"
+      ],
+      "title": "ComparisonConfig",
+      "type": "object"
+    },
+    "EvaluationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "labels": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Labels",
+          "type": "object"
+        },
+        "geometry": {
+          "$ref": "#/$defs/GeometryConfig"
+        },
+        "continue_on_error": {
+          "default": false,
+          "title": "Continue On Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "labels"
+      ],
+      "title": "EvaluationConfig",
+      "type": "object"
+    },
+    "GeometryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "mismatch_policy": {
+          "default": "error",
+          "enum": [
+            "error",
+            "resample"
+          ],
+          "title": "Mismatch Policy",
+          "type": "string"
+        }
+      },
+      "title": "GeometryConfig",
+      "type": "object"
+    },
+    "MontageConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "visual_type": {
+          "enum": [
+            "2d",
+            "3d"
+          ],
+          "title": "Visual Type",
+          "type": "string"
+        },
+        "methods": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Methods",
+          "type": "array"
+        },
+        "views": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Views",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "visual_type",
+        "methods",
+        "views"
+      ],
+      "title": "MontageConfig",
+      "type": "object"
+    },
+    "PlotConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "dpi": {
+          "default": 300,
+          "maximum": 1200,
+          "minimum": 72,
+          "title": "Dpi",
+          "type": "integer"
+        },
+        "formats": {
+          "items": {
+            "enum": [
+              "png",
+              "pdf",
+              "svg"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Formats",
+          "type": "array"
+        }
+      },
+      "title": "PlotConfig",
+      "type": "object"
+    },
+    "StatisticsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "default": 0.05,
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "minimum_cases": {
+          "default": 10,
+          "minimum": 2,
+          "title": "Minimum Cases",
+          "type": "integer"
+        },
+        "bootstrap_resamples": {
+          "default": 2000,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Bootstrap Resamples",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "StatisticsConfig",
+      "type": "object"
+    },
+    "VisualizationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "manifest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest"
+        },
+        "montages": {
+          "items": {
+            "$ref": "#/$defs/MontageConfig"
+          },
+          "title": "Montages",
+          "type": "array"
+        }
+      },
+      "title": "VisualizationConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/EvaluationConfig"
+    },
+    "comparison": {
+      "$ref": "#/$defs/ComparisonConfig"
+    },
+    "visualization": {
+      "$ref": "#/$defs/VisualizationConfig"
+    }
+  },
+  "required": [
+    "title",
+    "evaluation",
+    "comparison"
+  ],
+  "title": "WorkflowConfig",
+  "type": "object"
+}

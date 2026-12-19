@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+
+message: >
+  If you use MedRegEval in your research,
+  please cite the software using this metadata.
+
+title: "MedRegEval: Medical Image Registration Evaluation Toolkit"
+
+type: software
+
+version: "1.0.0"
+
+authors:
+  - family-names: Chayani
+    given-names: Aditi
+
+abstract: >
+  MedRegEval is a modular Python toolkit for standardized
+  medical image registration evaluation, anatomical
+  visualization, multi-method comparison, statistical
+  analysis and reproducible research reporting.
+
+keywords:
+  - medical imaging
+  - image registration
+  - biomedical engineering
+  - medical image analysis
+  - segmentation evaluation
+  - scientific visualization
+  - reproducible research

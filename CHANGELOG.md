@@ -3,6 +3,41 @@
 
 All notable changes to MedRegEval will be documented in this file.
 
+## [1.0.0rc1]
+
+### Added
+
+- Validated workflow configuration schemas.
+- Integrated research evaluation workflow.
+- Installation diagnostic command.
+- Configuration validation command.
+- Input file fingerprinting.
+- Reproducibility metadata.
+- Runtime tracking.
+- Performance benchmarking.
+- MkDocs technical documentation.
+- Automatically generated Python API reference.
+- Research software citation metadata.
+- Security and contribution documentation.
+- GitHub issue and pull request templates.
+- Package build automation.
+- Cross-platform installation testing.
+- End-to-end workflow integration tests.
+
+### Scientific Validation
+
+- Standardized metric conventions.
+- Explicit handling of missing and undefined results.
+- Matched-case multi-method evaluation.
+- Reference-based visualization consistency.
+
+### Limitations
+
+- Research use only.
+- No clinical validation.
+- Patient-clustered statistical inference is not implemented.
+- Integrated visualization uses existing visualization outputs.
+
 ## [0.5.0]
 
 ### Added

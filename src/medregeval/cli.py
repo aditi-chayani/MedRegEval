@@ -1,5 +1,6 @@
 """Command-line interface for MedRegEval."""
 
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -93,6 +94,13 @@ def info() -> None:
     typer.echo("  - Publication-quality statistical figures")
     typer.echo("  - Standardized 2D and 3D comparison montages")
     typer.echo("  - Automated HTML and Markdown reports")
+    typer.echo("  - Validated workflow configurations")
+    typer.echo("  - Integrated evaluation workflows")
+    typer.echo("  - Installation diagnostics")
+    typer.echo("  - Reproducibility metadata")
+    typer.echo("  - Input file fingerprinting")
+    typer.echo("  - Performance benchmarking")
+    typer.echo("  - Technical documentation and API reference")
 
 
 @app.command()
@@ -489,6 +497,144 @@ def compare_views(
     except Exception as error:
         typer.echo(
             f"Error: {error}",
+            err=True,
+        )
+
+        raise typer.Exit(code=1) from error
+
+
+@app.command("doctor")
+def doctor(
+    json_output: Annotated[
+        Path | None,
+        typer.Option(help="Optional diagnostics JSON file."),
+    ] = None,
+) -> None:
+    """Check the MedRegEval installation."""
+
+    from medregeval.utils.diagnostics import (
+        run_diagnostics,
+    )
+
+    result = run_diagnostics()
+
+    typer.echo("MedRegEval System Diagnostics")
+    typer.echo("=" * 40)
+
+    typer.echo(f"Python: {result['python_version']}")
+
+    typer.echo(f"OS: {result['operating_system']}")
+
+    typer.echo("\nCore dependencies:")
+
+    for item in result["core_dependencies"]:
+        typer.echo(
+            f"  {item['name']:<20} {item['status']:<15} {item['version'] or '-'}"
+        )
+
+    typer.echo("\nOptional dependencies:")
+
+    for item in result["optional_dependencies"]:
+        typer.echo(
+            f"  {item['name']:<20} {item['status']:<15} {item['version'] or '-'}"
+        )
+
+    if json_output is not None:
+        json_output.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        json_output.write_text(
+            json.dumps(result, indent=2),
+            encoding="utf-8",
+        )
+
+    if not result["healthy"]:
+        typer.echo(
+            "\nCore installation has problems.",
+            err=True,
+        )
+
+        raise typer.Exit(code=1)
+
+    typer.echo("\nCore installation is healthy.")
+
+
+@app.command("run")
+def run(
+    manifest: Annotated[
+        Path,
+        typer.Option(help="Evaluation dataset manifest."),
+    ],
+    config: Annotated[
+        Path,
+        typer.Option(help="Validated workflow configuration."),
+    ],
+    output: Annotated[
+        Path,
+        typer.Option(help="Experiment output directory."),
+    ],
+) -> None:
+    """Run an integrated research evaluation."""
+
+    from medregeval.workflow import (
+        run_workflow,
+    )
+
+    try:
+        result = run_workflow(
+            manifest_path=manifest,
+            config_path=config,
+            output_directory=output,
+        )
+
+        metadata = json.loads(
+            (result / "workflow_metadata.json").read_text(encoding="utf-8")
+        )
+
+        typer.echo(f"Workflow status: {metadata['status']}")
+
+        typer.echo(f"Results saved to: {result}")
+
+        if metadata["status"] != "completed":
+            raise typer.Exit(code=1)
+
+    except typer.Exit:
+        raise
+
+    except Exception as error:
+        typer.echo(
+            f"Workflow failed: {error}",
+            err=True,
+        )
+
+        raise typer.Exit(code=1) from error
+
+
+@app.command("validate-config")
+def validate_config(
+    config: Annotated[
+        Path,
+        typer.Option(),
+    ],
+) -> None:
+    """Validate an integrated workflow configuration."""
+
+    from medregeval.configuration import (
+        load_workflow_config,
+    )
+
+    try:
+        settings = load_workflow_config(config)
+
+        typer.echo("Configuration is valid.")
+
+        typer.echo(settings.model_dump_json(indent=2))
+
+    except Exception as error:
+        typer.echo(
+            f"Invalid configuration: {error}",
             err=True,
         )
 
