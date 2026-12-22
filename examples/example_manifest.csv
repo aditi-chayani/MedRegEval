@@ -1,0 +1,9 @@
+case_id,method,fixed_mask,registered_mask
+case_001,affine,case_001/fixed.nii.gz,case_001/affine.nii.gz
+case_001,bspline,case_001/fixed.nii.gz,case_001/bspline.nii.gz
+case_001,voxelmorph,case_001/fixed.nii.gz,case_001/voxelmorph.nii.gz
+case_001,transmorph,case_001/fixed.nii.gz,case_001/transmorph.nii.gz
+case_002,affine,case_002/fixed.nii.gz,case_002/affine.nii.gz
+case_002,bspline,case_002/fixed.nii.gz,case_002/bspline.nii.gz
+case_002,voxelmorph,case_002/fixed.nii.gz,case_002/voxelmorph.nii.gz
+case_002,transmorph,case_002/fixed.nii.gz,case_002/transmorph.nii.gz

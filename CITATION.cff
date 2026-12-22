@@ -6,9 +6,11 @@ message: >
 
 title: "MedRegEval: Medical Image Registration Evaluation Toolkit"
 
+repository-code: "https://github.com/aditi-chayani/MedRegEval"
+
 type: software
 
-version: "1.0.0"
+version: "1.0.0rc2"
 
 authors:
   - family-names: Chayani

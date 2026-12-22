@@ -62,11 +62,19 @@ nav:
       - Installation: installation.md
       - Quick Start: quickstart.md
       - Configuration: configuration.md
+      - Data Format: data_format.md
 
   - Research Evaluation:
       - Evaluation Metrics: metrics.md
+      - Scientific Methodology: methodology.md
       - Comparison and Reporting: comparison_reporting.md
       - Reproducibility: reproducibility.md
+      - Research Usage: research_usage.md
+
+  - Scientific Validation:
+      - Validation Framework: scientific_validation.md
+      - Limitations: limitations.md
+      - References: references.md
 
   - Technical Reference:
       - Architecture: architecture.md
