@@ -35,3 +35,16 @@ using a web browser.
 
 Synthetic data is intended for software testing only.
 It must not be interpreted as clinical research evidence.
+
+## Prerequisites
+
+Install MedRegEval with the reporting dependencies:
+
+```bash
+python -m pip install -e ".[reporting]"
+```
+
+Run all commands from the repository root.
+
+The example uses synthetic data and requires no clinical
+or restricted medical imaging datasets.

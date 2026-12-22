@@ -3,6 +3,29 @@
 
 All notable changes to MedRegEval will be documented in this file.
 
+## [1.0.0rc2] — Scientific Validation Release Candidate
+
+### Added
+
+- Independent coordinate-based reference tests for overlap and surface-distance metrics.
+- Analytical metric validation utilities.
+- Physical image geometry regression tests.
+- Statistical edge-case and reproducibility tests.
+- Configuration consistency and release metadata tests.
+- Comprehensive full-dependency research integration workflow.
+- Synthetic documentation figure-generation utilities.
+- Expanded scientific methodology, data-format, validation and limitations documentation.
+
+### Changed
+
+- Standardized provisional anatomical label definitions across default evaluation and 3D visualization configurations.
+- Improved README and research usage documentation.
+- Aligned software citation metadata with the package version.
+
+### Validation status
+
+This release candidate is intended for internal research review and scientific validation. Dataset-specific validation and collaborator feedback remain necessary before the stable release.
+
 ## [1.0.0rc1]
 
 ### Added

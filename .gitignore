@@ -1,4 +1,8 @@
 
+# ============================================================
+# MedRegEval — Git Ignore Configuration
+# ============================================================
+
 # Python cache and compiled files
 __pycache__/
 *.py[cod]
@@ -6,6 +10,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv_*/
 venv/
 env/
 ENV/
@@ -15,6 +20,10 @@ build/
 dist/
 *.egg-info/
 .eggs/
+*.whl
+
+# Generated documentation
+site/
 
 # Testing and coverage
 .pytest_cache/
@@ -22,11 +31,19 @@ dist/
 .coverage.*
 htmlcov/
 coverage.xml
+test-results.xml
+audit-tests.xml
+audit-tests.txt
+audit-docs.txt
+.benchmarks/
 
 # Development tool caches
 .ruff_cache/
 .mypy_cache/
+.pyright/
 .ipynb_checkpoints/
+.tox/
+.nox/
 
 # Operating system files
 .DS_Store
@@ -45,6 +62,8 @@ Desktop.ini
 !.env.example
 *.pem
 *.key
+*.pfx
+*.p12
 credentials.json
 secrets.json
 
@@ -71,6 +90,8 @@ secrets.json
 *.pth
 *.ckpt
 *.pkl
+*.pickle
+*.onnx
 
 # Medical imaging datasets
 data/
@@ -79,25 +100,8 @@ patient_data/
 private_data/
 raw_data/
 processed_data/
-
-# Generated outputs
-outputs/
-results/
-reports/
-logs/
-renders/
-meshes/
-artifacts/
-
-# Local configuration and manifests
-configs/local*.yaml
-configs/private*.yaml
-manifests/private*
-*.log
-
-# Sample data: documentation only
-sample_data/*
-!sample_data/README.md
+clinical_data/
+restricted_data/
 
 # Generated medical surface meshes
 *.vtp
@@ -106,10 +110,41 @@ sample_data/*
 *.ply
 *.obj
 *.vtu
-*.mha
-*.mhd
-*.raw
 
-# Generated visualization outputs
+# Generated research outputs
 outputs/
-data/
+results/
+reports/
+logs/
+renders/
+meshes/
+artifacts/
+experiments/
+checkpoints/
+predictions/
+
+# Local configuration and manifests
+configs/local*.yaml
+configs/private*.yaml
+configs/local*.yml
+configs/private*.yml
+manifests/private*
+manifests/local*
+*.log
+
+# Sample data: documentation only
+sample_data/*
+!sample_data/README.md
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ============================================================
+# Documentation assets are intentionally tracked.
+# Only approved synthetic, non-sensitive figures should be
+# committed under docs/assets/.
+# ============================================================

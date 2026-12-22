@@ -2,6 +2,9 @@ schema_version: "1.0"
 
 title: "Tumour Ablation Registration Evaluation"
 
+# Provisional example mapping.
+# Confirm dataset-specific label semantics before research use.
+
 evaluation:
   labels:
     kidney: 1

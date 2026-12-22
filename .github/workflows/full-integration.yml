@@ -1,0 +1,132 @@
+
+name: Full Research Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-integration:
+    name: Full research integration / Python ${{ matrix.python-version }}
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.12"
+
+    env:
+      MEDREGEVAL_TEST_RENDERING: "1"
+      PYVISTA_OFF_SCREEN: "true"
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install graphics dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xvfb \
+            xauth \
+            libgl1 \
+            libegl1 \
+            libgl1-mesa-dri
+
+      - name: Install all research dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -e ".[dev,viz3d,reporting,docs,benchmark,release]"
+
+      - name: Verify dependencies
+        run: python -m pip check
+
+      - name: Run diagnostics
+        run: medregeval doctor
+
+      - name: Check linting
+        run: python -m ruff check .
+
+      - name: Check formatting
+        run: python -m ruff format --check .
+
+      - name: Execute complete test suite
+        run: |
+          xvfb-run -a python -m pytest -v \
+            --cov=medregeval \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --cov-report=xml \
+            --junitxml=test-results.xml
+
+      - name: Run analytical scientific validation
+        run: |
+          python validation/validate_metrics.py \
+            --output outputs/validation/metric_validation.json
+
+      - name: Generate synthetic data
+        run: python examples/generate_synthetic_data.py
+
+      - name: Validate workflow configuration
+        run: |
+          medregeval validate-config \
+            --config configs/workflow_synthetic.yaml
+
+      - name: Execute integrated research workflow
+        run: |
+          medregeval run \
+            --manifest data/synthetic/manifest.csv \
+            --config configs/workflow_synthetic.yaml \
+            --output outputs/full_integration
+
+      - name: Verify generated research report
+        run: |
+          python -c "from pathlib import Path; assert Path('outputs/full_integration/comparison/research_report.html').is_file()"
+
+      - name: Build documentation
+        run: python -m mkdocs build --strict
+
+      - name: Build distribution
+        run: python -m build
+
+      - name: Validate distribution
+        run: python -m twine check dist/*
+
+      - name: Upload validation artifacts
+        if: always()
+
+        uses: actions/upload-artifact@v4
+
+        with:
+          name: research-validation-${{ matrix.python-version }}
+
+          path: |
+            test-results.xml
+            coverage.xml
+            htmlcov/
+            outputs/validation/metric_validation.json
+
+          retention-days: 14

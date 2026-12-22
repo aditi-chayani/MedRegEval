@@ -9,6 +9,9 @@ geometry:
   reference: "fixed"
   mismatch_policy: "error"
 
+
+# Provisional example mapping.
+# Confirm dataset-specific label semantics before research use.
 labels:
   kidney: 1
   tumor: 2
